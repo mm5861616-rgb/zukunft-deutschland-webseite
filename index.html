@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zukunft Deutschland</title>
+<style>
+  :root{
+    --bg:#dcdfe4;
+    --bg-soft:#e6e8ec;
+    --card:#f1f2f4;
+    --ink:#16181c;
+    --muted:#555b65;
+    --red:#c8130b;
+    --gold:#f6b800;
+    --line:#c3c7ce;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(220,223,228,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{
+    max-width:1100px;margin:0 auto;padding:12px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.95rem}
+  .brand img{height:40px;width:auto}
+  nav{display:flex;gap:28px;font-weight:600;font-size:.95rem}
+  nav a{color:var(--muted);transition:color .2s}
+  nav a:hover{color:var(--ink)}
+
+  /* Hero */
+  .hero{
+    max-width:1100px;margin:0 auto;padding:72px 24px 80px;
+    display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,5vw,3.9rem);line-height:1.05;font-weight:900;
+    font-style:italic;text-transform:uppercase;letter-spacing:-.01em;
+  }
+  .hero h1 span{color:var(--red)}
+  .hero p{margin-top:20px;font-size:1.1rem;color:var(--muted);max-width:34em}
+  .btn{
+    display:inline-block;margin-top:30px;padding:14px 28px;
+    background:var(--ink);color:#fff;font-weight:700;border-radius:4px;
+    border-bottom:4px solid var(--gold);
+    transition:transform .15s, background .2s;
+  }
+  .btn:hover{transform:translateY(-2px);background:#000}
+  .btn-light{background:transparent;color:var(--ink);border:2px solid var(--ink);border-bottom:4px solid var(--red);margin-left:10px;padding:12px 26px}
+  .btn-light:hover{background:var(--card)}
+  .page[hidden]{display:none}
+  nav a.active{color:var(--ink);box-shadow:0 3px 0 var(--gold)}
+  main{min-height:70vh}
+  .hero-logo{display:flex;justify-content:center}
+  .hero-logo img{width:100%;max-width:460px;height:auto;filter:drop-shadow(0 12px 24px rgba(0,0,0,.12))}
+
+  .stripe{height:6px;background:linear-gradient(90deg,#111 0 33.3%,var(--red) 33.3% 66.6%,var(--gold) 66.6%)}
+
+  /* Sections */
+  section{padding:80px 24px}
+  .wrap{max-width:1100px;margin:0 auto}
+  h2{
+    font-size:2rem;font-weight:900;text-transform:uppercase;font-style:italic;letter-spacing:.01em;
+    margin-bottom:10px;
+  }
+  .lead{color:var(--muted);max-width:40em;margin-bottom:44px}
+
+  .alt{background:var(--bg-soft)}
+
+  /* Führung */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-top:5px solid var(--ink);
+    border-radius:6px;
+    padding:34px 28px 36px;
+    box-shadow:0 2px 0 rgba(0,0,0,.03);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .card:nth-child(2){border-top-color:var(--red)}
+  .card:nth-child(3){border-top-color:var(--gold)}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.08)}
+  .avatar{
+    width:68px;height:68px;border-radius:50%;
+    background:var(--ink);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:1.3rem;margin-bottom:22px;
+  }
+  .card:nth-child(2) .avatar{background:var(--red)}
+  .card:nth-child(3) .avatar{background:var(--gold);color:var(--ink)}
+
+  /* Textmarker */
+  .rank{
+    display:inline;
+    font-size:.95rem;font-weight:700;line-height:2;
+    padding:.12em .4em;
+    background:linear-gradient(104deg,rgba(255,226,0,0) 0%,rgba(255,226,0,.95) 4%,rgba(255,221,0,.9) 96%,rgba(255,226,0,0) 100%);
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    border-radius:.3em .8em .3em .8em;
+  }
+  .card h3{margin-top:14px;font-size:1.5rem;font-weight:800;line-height:1.2}
+
+  /* Über uns */
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .value{padding:26px;border-left:4px solid var(--red);background:var(--card);border-radius:0 6px 6px 0}
+  .value h3{font-size:1.1rem;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+  .value p{color:var(--muted);font-size:.97rem}
+  .value ul{margin-top:14px;padding-left:0;list-style:none;font-weight:600;font-size:.95rem}
+  .value li{padding:6px 0 6px 22px;position:relative;border-top:1px solid var(--line)}
+  .value li::before{content:"";position:absolute;left:0;top:14px;width:10px;height:10px;background:var(--gold);border-radius:2px}
+
+  footer{background:var(--ink);color:#c9ccd2;padding:40px 24px;font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+  footer strong{color:#fff;letter-spacing:.06em;text-transform:uppercase}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:48px}
+    .hero-logo{order:-1}
+    .team,.values{grid-template-columns:1fr}
+    nav{gap:16px;font-size:.85rem}
+    .brand span{display:none}
+  }
+
+  .btn-gold{background:var(--gold);color:var(--ink);border-bottom:4px solid var(--ink);margin-top:0}
+  .btn-gold:hover{background:#ffc928}
+  .cta{background:var(--ink);color:#fff;padding:48px 24px}
+  .cta-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .cta h2{margin-bottom:4px}
+  .cta p{color:#c9ccd2}
+  .prog-hero{padding:40px 24px 56px}
+  .back{display:inline-block;font-weight:700;padding:10px 18px;background:var(--card);border:1px solid var(--line);border-radius:4px;border-bottom:3px solid var(--gold);margin-bottom:36px;transition:transform .15s}
+  .back:hover{transform:translateX(-3px)}
+  .prog-hero h2{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin-bottom:16px}
+  .slogan{font-size:1.2rem;margin-bottom:14px}
+  .prog-hero .lead{margin-bottom:12px;font-weight:600;color:var(--ink)}
+  .intro{max-width:46em;color:var(--muted);margin-bottom:28px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chips a{font-size:.85rem;font-weight:600;padding:7px 14px;background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:all .2s}
+  .chips a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .prog-body{padding:56px 24px 80px}
+  .chapter{margin-bottom:48px;scroll-margin-top:90px}
+  .chapter h3{display:flex;align-items:center;gap:14px;font-size:1.5rem;font-weight:800;margin-bottom:18px;padding-bottom:12px;border-bottom:3px solid var(--ink)}
+  .chno{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;background:var(--red);color:#fff;border-radius:4px;font-size:1.1rem}
+  .points{list-style:none;display:grid;gap:12px}
+  .points li{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:0 6px 6px 0;padding:16px 20px}
+  .num{flex:0 0 auto;font-weight:900;color:var(--muted);min-width:28px;font-size:1.05rem}
+  .points strong{display:block;font-size:1.05rem;margin-bottom:2px}
+  .points p{color:var(--muted);font-size:.97rem}
+  .message{background:var(--ink);color:#e6e8ec;padding:40px 36px;border-radius:6px;margin-top:20px;border-top:6px solid var(--red)}
+  .message h3{color:#fff;font-size:1.6rem;margin-bottom:16px;text-transform:uppercase;font-style:italic}
+  .message p{margin-bottom:12px}
+  .message .sign{margin-top:22px;font-weight:800;color:#fff;letter-spacing:.04em;text-transform:uppercase}
+  .message .rank{color:var(--ink);text-transform:none;letter-spacing:0}
+  .back-bottom{margin-top:40px;text-align:center}
+  .back-bottom .btn{margin-top:0}
+  @media(max-width:860px){.btn-light{margin-left:0;margin-top:12px}.message{padding:28px 22px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="/" data-route="" class="brand"><img src="/logo.png" alt="Logo Zukunft Deutschland"><span>Zukunft Deutschland</span></a>
+    <nav>
+      <a href="/" data-route="" data-scroll="partei">Unsere Schwerpunkte</a>
+      <a href="/" data-route="" data-scroll="fuehrung">Parteiführung</a>
+      <a href="/Wahlprogramm" data-route="Wahlprogramm">Wahlprogramm</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="page" data-route="">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Politik mit Perspektive</span>
+      <h1>Zukunft <span>Deutschland</span></h1>
+      <p>Wir sind die Partei, die nach vorne schaut. Mit klarer Haltung, professioneller Arbeit und dem Anspruch, Deutschland zukunftsfähig zu machen.</p>
+      <a class="btn" href="/Wahlprogramm" data-route="Wahlprogramm">Unser Wahlprogramm</a>
+      <a class="btn btn-light" href="/" data-route="" data-scroll="partei">Unsere Schwerpunkte</a>
+    </div>
+    <div class="hero-logo">
+      <img src="/logo.png" alt="Zukunft Deutschland Logo">
+    </div>
+  </div>
+  <div class="stripe"></div>
+  <section id="partei" class="alt">
+    <div class="wrap">
+      <h2>Unsere Schwerpunkte</h2>
+      <p class="lead">Zukunft Deutschland verbindet die Generationen: Wir geben der Jugend eine Stimme, vergessen die Älteren nicht und unterstützen Familien.</p>
+      <div class="values">
+        <div class="value"><h3>Mehr Mitbestimmung für die Gen Z</h3><p>Junge Menschen sollen politisch mehr mitentscheiden können. Ihre Anliegen gehören an den Tisch, wenn über ihre Zukunft entschieden wird.</p>
+          <ul><li>Wahlalter ab 16</li><li>Jugendbeteiligung bei Entscheidungen, die die Jugend betreffen</li></ul></div>
+        <div class="value"><h3>Senioren nicht vergessen</h3><p>Rentnerinnen und Rentner haben dieses Land aufgebaut. Wir sorgen dafür, dass sie bei allen Veränderungen nicht auf der Strecke bleiben.</p>
+          <ul><li>Höhere und verlässliche Renten</li><li>Eine Stimme für Seniorinnen und Senioren in der Politik</li></ul></div>
+        <div class="value"><h3>Investitionen in Eltern</h3><p>Wir wollen viel in werdende Eltern investieren, mit mehr Zeit und mehr Geld: Mutterzeit, Erziehungszeit und Erziehungsgeld werden gestärkt.</p>
+          <ul><li>Mehr Mutterzeit und Erziehungszeit</li><li>Höheres Erziehungsgeld</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-in">
+      <div>
+        <h2>Unser Wahlprogramm</h2>
+        <p>90 Punkte für Sicherheit, Gerechtigkeit, Zusammenhalt und Zukunft.</p>
+      </div>
+      <a class="btn btn-gold" href="/Wahlprogramm" data-route="Wahlprogramm">Wahlprogramm lesen →</a>
+    </div>
+  </section>
+  <section id="fuehrung">
+    <div class="wrap">
+      <h2>Parteiführung</h2>
+      <p class="lead">Die Menschen, die Zukunft Deutschland leiten und die Fraktion führen.</p>
+      <div class="team">
+        <article class="card">
+          <div class="avatar">TG</div>
+          <span class="rank">Fraktionsvorsitzender</span>
+          <h3>Tom Groß</h3>
+        </article>
+        <article class="card">
+          <div class="avatar">MS</div>
+          <span class="rank">Stellv. Fraktionsvorsitzender</span>
+          <h3>Maxim Steinbeck</h3>
+        </article>
+        <article class="card">
+          <div class="avatar">PT</div>
+          <span class="rank">Generalsekretär</span>
+          <h3>Paschalis Tsiopanis</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="page" data-route="Wahlprogramm" hidden>
+  <div class="prog-hero">
+    <div class="wrap">
+      <a class="back" href="/" data-route="">← Zurück zur Homepage</a>
+      <span class="eyebrow">Unser Wahlprogramm</span>
+      <h2>Das 90-Punkte-Wahlprogramm</h2>
+      <p class="slogan"><span class="rank">Sicherheit. Gerechtigkeit. Zusammenhalt. Zukunft.</span></p>
+      <p class="lead">Unsere Ziele. Unsere Verantwortung. Unsere Zukunft.</p>
+      <p class="intro">Wir wollen ein Deutschland, in dem Sicherheit, Freiheit und Gerechtigkeit zusammengehören. Ein Land, in dem junge Menschen eine echte Perspektive haben, Familien unterstützt werden, Rentner würdevoll leben können und jeder Mensch die Möglichkeit bekommt, etwas aus seinem Leben zu machen.</p>
+      <div class="chips"><a href="#" data-jump="kapitel-1">1. Migration und Integration</a><a href="#" data-jump="kapitel-2">2. Sicherheit und Polizei</a><a href="#" data-jump="kapitel-3">3. Schutz von Frauen und Familien</a><a href="#" data-jump="kapitel-4">4. Rente und soziale Gerechtigkeit</a><a href="#" data-jump="kapitel-5">5. Jugendliche und Bildung</a><a href="#" data-jump="kapitel-6">6. Wohnen und Lebenshaltungskosten</a><a href="#" data-jump="kapitel-7">7. Bundeswehr, Geheimdienste und Außenpolitik</a><a href="#" data-jump="kapitel-8">8. Wirtschaft, Infrastruktur und Zukunft</a><a href="#" data-jump="kapitel-9">9. Opferschutz, Sexualstraftaten und konsequente Justiz</a><a href="#" data-jump="kapitel-10">10. Justiz, Verantwortung und gesellschaftlicher Zusammenhalt</a><a href="#" data-jump="kapitel-11">11. Reform des Justizwesens und Rechtsstaatlichkeit</a></div>
+    </div>
+  </div>
+  <div class="stripe"></div>
+  <div class="wrap prog-body">
+<section class="chapter" id="kapitel-1"><h3><span class="chno">1</span>Migration und Integration</h3><ol class="points"><li><span class="num">1</span><div><strong>Klare Regeln bei der Migration</strong><p>Deutschland soll selbst entscheiden können, wie Migration gesteuert und organisiert wird.</p></div></li><li><span class="num">2</span><div><strong>Chancen für Migranten</strong><p>Menschen, die nach Deutschland kommen, sollen Zugang zu Sprachkursen, Bildung und Arbeit erhalten.</p></div></li><li><span class="num">3</span><div><strong>Integration von Anfang an</strong><p>Wer dauerhaft in Deutschland bleiben möchte, soll die deutsche Sprache lernen und unsere Gesetze und Grundwerte respektieren.</p></div></li><li><span class="num">4</span><div><strong>Konsequente Abschiebungen</strong><p>Wer kein Aufenthaltsrecht besitzt und nach einem rechtsstaatlichen Verfahren ausreisepflichtig ist, soll Deutschland auch tatsächlich verlassen.</p></div></li><li><span class="num">5</span><div><strong>Konsequenzen bei schweren Straftaten</strong><p>Bei schweren Straftaten sollen aufenthaltsrechtliche Folgen konsequent geprüft werden, soweit das geltende Recht es erlaubt.</p></div></li><li><span class="num">6</span><div><strong>Schnellere Asylverfahren</strong><p>Asylanträge sollen schneller und sorgfältiger bearbeitet werden.</p></div></li><li><span class="num">7</span><div><strong>Mehr Unterstützung für gelungene Integration</strong><p>Wer arbeitet, sich integriert und Verantwortung übernimmt, soll bessere Perspektiven bekommen.</p></div></li></ol></section>
+<section class="chapter" id="kapitel-2"><h3><span class="chno">2</span>Sicherheit und Polizei</h3><ol class="points"><li><span class="num">8</span><div><strong>Mehr Polizeipräsenz</strong><p>Wir wollen mehr Polizeikräfte auf Straßen, Bahnhöfen und öffentlichen Plätzen.</p></div></li><li><span class="num">9</span><div><strong>Bessere Ausrüstung</strong><p>Polizei und Bundesbehörden sollen moderne Schutzwesten, Fahrzeuge, Funkgeräte und technische Ausstattung erhalten.</p></div></li><li><span class="num">10</span><div><strong>Mehr Befugnisse mit klaren Grenzen</strong><p>Polizeikräfte sollen bei konkreten Gefahren wirksam handeln können.</p></div></li><li><span class="num">11</span><div><strong>Taser und Pfefferspray</strong><p>Ihr Einsatz soll rechtlich klar geregelt werden. Warnungen sollen, wenn die Situation es zulässt, erfolgen. Entscheidend bleiben Notwendigkeit und Verhältnismäßigkeit.</p></div></li><li><span class="num">12</span><div><strong>Härteres Vorgehen gegen Gewalt</strong><p>Körperverletzung, Überfälle und organisierte Kriminalität müssen konsequent verfolgt werden.</p></div></li><li><span class="num">13</span><div><strong>Mehr Sicherheit an Bahnhöfen</strong><p>Bessere Beleuchtung, mehr Kontrollen und stärkere Polizeipräsenz.</p></div></li><li><span class="num">14</span><div><strong>Besserer Schutz für Einsatzkräfte</strong><p>Wer Polizei, Feuerwehr oder Rettungsdienste angreift, muss mit konsequenter Strafverfolgung rechnen.</p></div></li></ol></section>
+<section class="chapter" id="kapitel-3"><h3><span class="chno">3</span>Schutz von Frauen und Familien</h3><ol class="points"><li><span class="num">15</span><div><strong>Mehr Sicherheit für Frauen</strong><p>Mehr Polizeipräsenz an bekannten Angsträumen und gefährdeten Orten.</p></div></li><li><span class="num">16</span><div><strong>Härtere Konsequenzen bei Gewalt</strong><p>Gewalt gegen Frauen, häusliche Gewalt und sexuelle Übergriffe müssen konsequent verfolgt werden.</p></div></li><li><span class="num">17</span><div><strong>Mehr Frauenhäuser</strong><p>Frauen und Kinder, die vor Gewalt fliehen, brauchen ausreichend sichere Unterkünfte.</p></div></li><li><span class="num">18</span><div><strong>Bessere Hilfsangebote</strong><p>Mehr Beratungsstellen und eine bessere Unterstützung für Betroffene.</p></div></li><li><span class="num">19</span><div><strong>Sichere öffentliche Verkehrsmittel</strong><p>Bessere Beleuchtung, Notrufmöglichkeiten und mehr Sicherheitspersonal.</p></div></li></ol></section>
+<section class="chapter" id="kapitel-4"><h3><span class="chno">4</span>Rente und soziale Gerechtigkeit</h3><ol class="points"><li><span class="num">20</span><div><strong>Eine sichere Rente</strong><p>Menschen, die ihr Leben lang gearbeitet haben, sollen im Alter vernünftig leben können.</p></div></li><li><span class="num">21</span><div><strong>Rentner stärker entlasten</strong><p>Besonders Menschen mit kleinen Renten brauchen mehr Unterstützung.</p></div></li><li><span class="num">22</span><div><strong>Altersarmut bekämpfen</strong><p>Wer jahrzehntelang gearbeitet hat, darf nicht am Ende seines Lebens in Armut geraten.</p></div></li><li><span class="num">23</span><div><strong>Arbeit muss sich lohnen</strong><p>Wer arbeiten geht, soll finanziell besser dastehen als jemand, der dauerhaft nicht arbeiten möchte, obwohl er dazu in der Lage ist.</p></div></li><li><span class="num">24</span><div><strong>Bessere Unterstützung für Pflegebedürftige</strong><p>Pflegekräfte und Angehörige sollen mehr Unterstützung bekommen.</p></div></li></ol></section>
+<section class="chapter" id="kapitel-5"><h3><span class="chno">5</span>Jugendliche und Bildung</h3><ol class="points"><li><span class="num">25</span><div><strong>Jugendliche stärker einbeziehen</strong><p>Junge Menschen sollen bei politischen Entscheidungen, die ihre Zukunft betreffen, mehr mitreden können.</p></div></li><li><span class="num">26</span><div><strong>Mehr Jugendvertretungen</strong><p>Kommunen und Länder sollen Jugendräte stärker fördern.</p></div></li><li><span class="num">27</span><div><strong>Bessere Schulen</strong><p>Wir wollen modernisierte Klassenräume, digitale Ausstattung und funktionierende Schulgebäude.</p></div></li><li><span class="num">28</span><div><strong>Kostenlose Schulmaterialien</strong><p>Familien sollen bei Büchern, Heften und weiteren notwendigen Materialien entlastet werden.</p></div></li><li><span class="num">29</span><div><strong>Kostenlose Kitas und Krippen</strong><p>Frühkindliche Betreuung soll für Familien beitragsfrei werden.</p></div></li><li><span class="num">30</span><div><strong>Mehr Lehrer und Erzieher</strong><p>Schulen und Kindergärten brauchen ausreichend Personal.</p></div></li><li><span class="num">31</span><div><strong>Bessere Hochschulbildung</strong><p>Der Zugang zu Hochschulen soll fairer werden. Studierende aus finanziell schwachen Familien brauchen mehr Unterstützung.</p></div></li><li><span class="num">32</span><div><strong>Mehr Chancen für Auszubildende</strong><p>Berufsausbildungen sollen attraktiver werden und bessere finanzielle Perspektiven bieten.</p></div></li><li><span class="num">33</span><div><strong>Politische Bildung stärken</strong><p>Jugendliche sollen lernen, wie Demokratie, Wahlen und staatliche Institutionen funktionieren.</p></div></li></ol></section>
+<section class="chapter" id="kapitel-6"><h3><span class="chno">6</span>Wohnen und Lebenshaltungskosten</h3><ol class="points"><li><span class="num">34</span><div><strong>Bezahlbare Wohnungen</strong><p>Wir wollen mehr Wohnungen bauen und den Wohnungsmarkt entlasten.</p></div></li><li><span class="num">35</span><div><strong>Mehr sozialer Wohnungsbau</strong><p>Besonders Familien, Auszubildende und Menschen mit geringem Einkommen brauchen bezahlbaren Wohnraum.</p></div></li><li><span class="num">36</span><div><strong>Mieten bezahlbar halten</strong><p>Überhöhte Mietsteigerungen sollen wirksam begrenzt werden.</p></div></li><li><span class="num">37</span><div><strong>Familien beim Wohnen unterstützen</strong><p>Familien mit Kindern sollen leichter eine passende Wohnung finden können.</p></div></li><li><span class="num">38</span><div><strong>Lebenshaltungskosten senken</strong><p>Wir wollen unnötige Belastungen für Bürger reduzieren und die Kaufkraft stärken.</p></div></li></ol></section>
+<section class="chapter" id="kapitel-7"><h3><span class="chno">7</span>Bundeswehr, Geheimdienste und Außenpolitik</h3><ol class="points"><li><span class="num">39</span><div><strong>Eine einsatzbereite Bundeswehr</strong><p>Unsere Soldatinnen und Soldaten brauchen moderne Ausrüstung und funktionierende Technik.</p></div></li><li><span class="num">40</span><div><strong>Bessere Ausstattung</strong><p>Fahrzeuge, Schutzsysteme, Kommunikation und persönliche Ausrüstung der Bundeswehr müssen modernisiert werden.</p></div></li><li><span class="num">41</span><div><strong>Weniger Krieg, mehr Verhandlungen</strong><p>Deutschland soll diplomatische Lösungen fördern und sich stärker für Friedensverhandlungen einsetzen.</p></div></li><li><span class="num">42</span><div><strong>Diplomatie stärken</strong><p>Internationale Konflikte sollen möglichst durch Gespräche, Vermittlung und Zusammenarbeit gelöst werden.</p></div></li><li><span class="num">43</span><div><strong>Bessere Nachrichtendienste</strong><p>Die bestehenden Nachrichtendienste sollen personell und technisch gestärkt werden, damit Terrorismus und Spionage früher erkannt werden.</p></div></li><li><span class="num">44</span><div><strong>Mehr Schutz vor Terrorismus</strong><p>Behörden sollen besser zusammenarbeiten und Informationen rechtzeitig austauschen.</p></div></li><li><span class="num">45</span><div><strong>Klare Kontrolle der Sicherheitsbehörden</strong><p>Nachrichtendienste müssen wirksam arbeiten können, aber demokratisch und rechtsstaatlich kontrolliert werden.</p></div></li></ol></section>
+<section class="chapter" id="kapitel-8"><h3><span class="chno">8</span>Wirtschaft, Infrastruktur und Zukunft</h3><ol class="points"><li><span class="num">46</span><div><strong>Mittelstand stärken</strong><p>Kleine und mittelständische Unternehmen sollen weniger Bürokratie und bessere wirtschaftliche Bedingungen bekommen.</p></div></li><li><span class="num">47</span><div><strong>Arbeitsplätze sichern</strong><p>Wir wollen Unternehmen in Deutschland halten und neue Arbeitsplätze schaffen.</p></div></li><li><span class="num">48</span><div><strong>Bessere Infrastruktur</strong><p>Straßen, Brücken, Bahnstrecken und öffentliche Verkehrsmittel müssen modernisiert werden.</p></div></li><li><span class="num">49</span><div><strong>Digitales Deutschland</strong><p>Behörden sollen moderner werden. Anträge und Verwaltungsleistungen müssen einfacher und schneller funktionieren.</p></div></li><li><span class="num">50</span><div><strong>Verantwortung für kommende Generationen</strong><p>Politik soll langfristig denken und Entscheidungen treffen, die auch unseren Kindern und Enkeln eine gute Zukunft ermöglichen.</p></div></li></ol></section>
+<section class="chapter" id="kapitel-9"><h3><span class="chno">9</span>Opferschutz, Sexualstraftaten und konsequente Justiz</h3><ol class="points"><li><span class="num">51</span><div><strong>Gleiche Strafen für alle</strong><p>Bei Straftaten darf es keinen Unterschied machen, ob jemand Deutscher oder Ausländer ist. Jeder muss sich vor dem Gesetz verantworten.</p></div></li><li><span class="num">52</span><div><strong>Mindestens 10 Jahre für Vergewaltigung</strong><p>Wir fordern eine gesetzliche Mindeststrafe von zehn Jahren für Vergewaltigung. Bei besonders schweren Fällen, mehreren Tätern oder wiederholten Taten sollen noch höhere Strafen möglich sein. Die konkrete Ausgestaltung muss mit dem Schuldprinzip und dem Verfassungsrecht vereinbar sein.</p></div></li><li><span class="num">53</span><div><strong>Keine religiösen Ausreden</strong><p>Aussagen wie „In meiner Religion darf man Frauen schlagen“ dürfen keine Rechtfertigung für Gewalt sein. Religion steht nicht über dem deutschen Gesetz.</p></div></li><li><span class="num">54</span><div><strong>Konsequenter Schutz von Frauen</strong><p>Frauen müssen sich darauf verlassen können, dass Polizei und Justiz bei Bedrohungen und Gewalt schnell handeln.</p></div></li><li><span class="num">55</span><div><strong>Kontaktverbote ernst nehmen</strong><p>Auf Wunsch der betroffenen Frau sollen Kontakt- und Näherungsverbote schnell geprüft und angeordnet werden. Verstöße müssen konsequent verfolgt werden.</p></div></li><li><span class="num">56</span><div><strong>Abschiebung bei wiederholten schweren Straftaten</strong><p>Bei ausländischen Staatsangehörigen, die wiederholt schwere Straftaten begehen, soll eine Abschiebung konsequent geprüft und, soweit rechtlich zulässig, durchgeführt werden.</p></div></li><li><span class="num">57</span><div><strong>Keine Abschiebung deutscher Staatsbürger</strong><p>Deutsche Staatsbürger sollen nicht aus Deutschland abgeschoben werden. Für sie gelten die deutschen Strafgesetze und die regulären Strafen.</p></div></li><li><span class="num">58</span><div><strong>Opfern mehr Gehör schenken</strong><p>Betroffene von Sexualstraftaten sollen während des gesamten Strafverfahrens Unterstützung, Schutz und eine respektvolle Behandlung erhalten.</p></div></li><li><span class="num">59</span><div><strong>Mehr Schutz vor häuslicher Gewalt</strong><p>Polizei und Beratungsstellen sollen bei bekannten Fällen häuslicher Gewalt schneller reagieren können. Gefährdete Personen brauchen einen sicheren Zufluchtsort.</p></div></li><li><span class="num">60</span><div><strong>Bessere Betreuung nach Sexualstraftaten</strong><p>Opfer sollen kostenlose psychologische Ersthilfe, rechtliche Beratung und Unterstützung bei der Bewältigung des Erlebten erhalten.</p></div></li></ol></section>
+<section class="chapter" id="kapitel-10"><h3><span class="chno">10</span>Justiz, Verantwortung und gesellschaftlicher Zusammenhalt</h3><ol class="points"><li><span class="num">61</span><div><strong>Schnellere Gerichtsverfahren</strong><p>Strafverfahren sollen schneller abgeschlossen werden, ohne die Rechte der Angeklagten einzuschränken.</p></div></li><li><span class="num">62</span><div><strong>Mehr Personal für die Justiz</strong><p>Gerichte, Staatsanwaltschaften und Justizvollzugsanstalten brauchen ausreichend Personal.</p></div></li><li><span class="num">63</span><div><strong>Konsequenzen bei Wiederholungstätern</strong><p>Wer immer wieder schwere Straftaten begeht, muss mit angemessenen und konsequenten Strafen rechnen.</p></div></li><li><span class="num">64</span><div><strong>Besserer Schutz von Kindern</strong><p>Kinder müssen stärker vor Missbrauch, Gewalt und Ausbeutung geschützt werden.</p></div></li><li><span class="num">65</span><div><strong>Kampf gegen Menschenhandel</strong><p>Menschenhandel und Zwangsprostitution sollen stärker bekämpft werden. Die Opfer brauchen Schutz und Unterstützung.</p></div></li><li><span class="num">66</span><div><strong>Mehr Unterstützung für Opfer von Straftaten</strong><p>Niemand soll nach einer schweren Straftat mit seinen Problemen allein gelassen werden.</p></div></li><li><span class="num">67</span><div><strong>Mehr Prävention statt nur Reaktion</strong><p>Schulen, Kommunen und Behörden sollen stärker zusammenarbeiten, um Gewalt und Kriminalität frühzeitig zu verhindern.</p></div></li><li><span class="num">68</span><div><strong>Respekt vor unseren Gesetzen</strong><p>Wer in Deutschland lebt, muss die geltenden Gesetze respektieren. Verstöße werden unabhängig von Herkunft und Religion verfolgt.</p></div></li><li><span class="num">69</span><div><strong>Mehr Transparenz bei der Strafverfolgung</strong><p>Die Bevölkerung soll besser nachvollziehen können, wie Strafverfahren und die Bekämpfung von Kriminalität funktionieren, unter Wahrung des Datenschutzes.</p></div></li><li><span class="num">70</span><div><strong>Gerechtigkeit ohne doppelte Standards</strong><p>Wir wollen ein Rechtssystem, in dem Herkunft, Religion, Geld oder gesellschaftlicher Status niemandem einen Freibrief verschaffen.</p></div></li></ol></section>
+<section class="chapter" id="kapitel-11"><h3><span class="chno">11</span>Reform des Justizwesens und Rechtsstaatlichkeit</h3><ol class="points"><li><span class="num">71</span><div><strong>Komplettes Justizwesen reformieren</strong><p>Wir wollen das deutsche Justizsystem umfassend überprüfen und modernisieren. Gerichtsverfahren, Personal, Ausstattung und Abläufe sollen verbessert werden.</p></div></li><li><span class="num">72</span><div><strong>Gerechtere Strafen</strong><p>Strafen sollen stärker zur Schwere der Tat, zur persönlichen Schuld und zu den Folgen für die Opfer passen. Ähnliche Fälle sollen nachvollziehbar und nach einheitlichen Maßstäben behandelt werden.</p></div></li><li><span class="num">73</span><div><strong>Null Toleranz bei Korruption</strong><p>Korruption innerhalb der Justiz darf nicht geduldet werden. Bestechliche Richter, Staatsanwälte und andere Amtsträger müssen unabhängig untersucht und bei nachgewiesenem Fehlverhalten zur Verantwortung gezogen werden.</p></div></li><li><span class="num">74</span><div><strong>Neues Bundesrichteramt prüfen</strong><p>Wir wollen ein eigenständiges Bundesrichteramt als neue Funktion im Justizsystem prüfen. Dabei sollen Aufgaben, Zuständigkeiten und Grenzen gesetzlich festgelegt werden. Die Unabhängigkeit der bestehenden Gerichte muss erhalten bleiben.</p></div></li><li><span class="num">75</span><div><strong>Strengere Auswahl von Generalstaatsanwälten</strong><p>Wer das Amt eines Generalstaatsanwalts übernehmen möchte, soll zusätzliche fachliche Prüfungen und Eignungsverfahren durchlaufen müssen.</p></div></li><li><span class="num">76</span><div><strong>Regelmäßige Fortbildungen</strong><p>Richter, Staatsanwälte und Generalstaatsanwälte sollen regelmäßig an verpflichtenden Weiterbildungen teilnehmen, damit sie fachlich auf dem neuesten Stand bleiben.</p></div></li><li><span class="num">77</span><div><strong>Unabhängige Kontrolle bei Korruptionsverdacht</strong><p>Es soll unabhängige Kontroll- und Meldestellen geben, an die sich Beschäftigte und Bürger bei Verdacht auf Korruption wenden können.</p></div></li><li><span class="num">78</span><div><strong>Transparente Besetzung wichtiger Ämter</strong><p>Führungspositionen in der Justiz sollen nach nachvollziehbaren Kriterien wie Qualifikation, Erfahrung und persönlicher Eignung vergeben werden.</p></div></li><li><span class="num">79</span><div><strong>Schutz vor politischen Einflussnahmen</strong><p>Richter dürfen nicht unter politischen Druck gesetzt werden. Entscheidungen müssen ausschließlich auf Grundlage des Gesetzes und der Beweislage getroffen werden.</p></div></li><li><span class="num">80</span><div><strong>Bessere Gesetze zum Schutz der Menschenrechte</strong><p>Neue Gesetze sollen sorgfältig darauf geprüft werden, ob sie Grundrechte und Menschenrechte achten und Menschen vor staatlichem Missbrauch schützen.</p></div></li><li><span class="num">81</span><div><strong>Stärkere Rechte für Bürger</strong><p>Bürger sollen bessere Möglichkeiten erhalten, sich gegen ungerechtfertigte staatliche Entscheidungen zu wehren.</p></div></li><li><span class="num">82</span><div><strong>Fehler in der Justiz aufarbeiten</strong><p>Wenn nachweislich falsche Entscheidungen getroffen wurden, sollen diese schneller überprüft und gegebenenfalls korrigiert werden können.</p></div></li><li><span class="num">83</span><div><strong>Bessere Entschädigung für Justizopfer</strong><p>Menschen, die durch nachgewiesene staatliche Fehler zu Unrecht inhaftiert wurden, sollen angemessen entschädigt und bei der Rückkehr in den Alltag unterstützt werden.</p></div></li><li><span class="num">84</span><div><strong>Mehr Personal für Gerichte</strong><p>Wir wollen zusätzliche Richter, Staatsanwälte, Justizmitarbeiter und Verwaltungsangestellte einstellen, damit Verfahren nicht unnötig lange dauern.</p></div></li><li><span class="num">85</span><div><strong>Kleinere Bundesländer als Testregionen</strong><p>Neue Gesetze und Reformen sollen, soweit es rechtlich und praktisch möglich ist, zunächst in kleineren Bundesländern erprobt werden. Anschließend sollen die Ergebnisse ausgewertet werden.</p></div></li><li><span class="num">86</span><div><strong>Modellprojekte vor bundesweiten Reformen</strong><p>Bevor umfangreiche Gesetzesänderungen deutschlandweit eingeführt werden, sollen ausgewählte Bundesländer die neuen Regelungen testen können.</p></div></li><li><span class="num">87</span><div><strong>Bürger stärker beteiligen</strong><p>Bei größeren Justizreformen sollen Fachleute, Bürgervertretungen und Betroffenenverbände angehört werden.</p></div></li><li><span class="num">88</span><div><strong>Digitalisierung der Justiz</strong><p>Wir wollen digitale Gerichtsakten, moderne Technik und einfachere Verwaltungsabläufe. Gleichzeitig müssen persönliche Daten sicher geschützt werden.</p></div></li><li><span class="num">89</span><div><strong>Mehr Transparenz bei Gerichtsverfahren</strong><p>Gerichtsentscheidungen sollen verständlicher veröffentlicht und begründet werden, soweit Datenschutz und Persönlichkeitsrechte dies erlauben.</p></div></li><li><span class="num">90</span><div><strong>Ein Rechtsstaat für jeden</strong><p>Jeder Mensch muss vor dem Gesetz gleich behandelt werden. Herkunft, Religion, Vermögen, Beziehungen oder politische Stellung dürfen keinen Einfluss auf die Rechtsprechung haben.</p></div></li></ol></section>
+
+    <section class="message">
+      <h3>Unsere Botschaft</h3>
+      <p>Wir wollen ein Deutschland, in dem Frauen sicher leben können, Kinder geschützt werden und Straftäter Verantwortung für ihre Taten übernehmen.</p><p>Wir wollen bezahlbare Wohnungen, eine sichere Rente, kostenlose Kitas, bessere Schulen und echte Chancen für junge Menschen.</p><p>Wir wollen eine Polizei, die gut ausgestattet ist, eine Bundeswehr, die ihre Aufgaben erfüllen kann, und eine Justiz, auf die sich die Bevölkerung verlassen kann.</p><p>Wir wollen Migration mit Chancen und klaren Regeln, Integration mit gegenseitigem Respekt und konsequente Entscheidungen bei fehlendem Aufenthaltsrecht.</p><p>Wir wollen weniger Krieg und mehr Verhandlungen. Wir wollen ein Deutschland, das seine Bürger schützt, seine Verantwortung ernst nimmt und in die Zukunft investiert.</p>
+      <p class="sign">ZD – Zukunft Deutschland<br><span class="rank">Damit morgen besser wird als heute.</span></p>
+    </section>
+    <div class="back-bottom"><a class="btn" href="/" data-route="">← Zurück zur Homepage</a></div>
+  </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Zukunft Deutschland</strong></div>
+    <div>© 2026 Zukunft Deutschland. Alle Rechte vorbehalten.</div>
+  </div>
+</footer>
+
+
+
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var routes=pages.map(function(p){return p.getAttribute('data-route')});
+  var canPush=location.protocol!=='file:';
+  function currentRoute(){
+    var r=canPush?decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,''):decodeURIComponent(location.hash.replace(/^#\/?/,''));
+    return routes.indexOf(r)>-1?r:'';
+  }
+  function show(route){
+    pages.forEach(function(p){p.hidden=p.getAttribute('data-route')!==route});
+    [].forEach.call(document.querySelectorAll('nav a[data-route]'),function(a){
+      a.classList.toggle('active',route!==''&&a.getAttribute('data-route')===route);
+    });
+    document.title=(route?route+' – ':'')+'Zukunft Deutschland';
+  }
+  function scrollToId(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+  function go(route,scrollId){
+    if(route!==currentRoute()){
+      if(canPush){try{history.pushState({},'',route?'/'+route:'/')}catch(e){}}
+      else{location.hash=route?'/'+route:'/'}
+      show(route);
+      window.scrollTo(0,0);
+    }
+    if(scrollId)setTimeout(function(){scrollToId(scrollId)},30);
+  }
+  document.addEventListener('click',function(e){
+    var j=e.target.closest('[data-jump]');
+    if(j){e.preventDefault();scrollToId(j.getAttribute('data-jump'));return}
+    var a=e.target.closest('a[data-route]');
+    if(!a)return;
+    e.preventDefault();
+    go(a.getAttribute('data-route'),a.getAttribute('data-scroll'));
+  });
+  window.addEventListener('popstate',function(){show(currentRoute());window.scrollTo(0,0)});
+  window.addEventListener('hashchange',function(){show(currentRoute());window.scrollTo(0,0)});
+  show(currentRoute());
+})();
+</script>
+</body>
+</html>
